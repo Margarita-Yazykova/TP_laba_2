@@ -1,0 +1,57 @@
+﻿@using TP_laba_2.Models
+@model Filarmonia_Model[]
+
+@{
+    // Внутренний вспомогательный метод
+    @helper DisplayArtistCardInternal(Filarmonia_Model artist)
+    {
+        if (artist != null)
+        {
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <div>Фамилия: @artist.Surname</div>
+                <div>Имя: @artist.Name</div>
+                <div>Отчество: @artist.LastName</div>
+                <div>Email: @artist.Email</div>
+                <div>Концерт: @artist.Concert</div>
+                <div>Инструмент: @artist.Instrument</div>
+                <div>Дата рождения: @artist.DateOfBirth.ToShortDateString()</div>
+                <div>@Html.ActionLink("Редактировать", "Edit", new { id = artist.Id })</div>
+            </div>
+        }
+    }
+}
+
+<h1>Список артистов:</h1>
+
+<p>
+    @Html.ActionLink("Добавить артиста", "Create")
+</p>
+
+@{
+    bool useInternalHelper = ViewData["UseInternalHelper"] != null ? (bool)ViewData["UseInternalHelper"] : true;
+}
+
+@if (useInternalHelper)
+{
+    <h3>Выбран внутренний вспомогательный метод:</h3>
+
+    for (int i = 0; i < Model.Length; i++)
+    {
+        if (Model[i] != null)
+        {
+            @DisplayArtistCardInternal(Model[i])
+        }
+    }
+}
+else
+{
+    <h3>Выбран внешний вспомогательный метод:</h3>
+
+    for (int i = 0; i < Model.Length; i++)
+    {
+        if (Model[i] != null)
+        {
+            @Helpers.DisplayArtistCard(Model[i])
+        }
+    }
+}

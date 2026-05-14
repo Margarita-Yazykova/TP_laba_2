@@ -1,0 +1,18 @@
+﻿@using TP_laba_2.Models
+
+@helper DisplayArtistCard(Filarmonia_Model artist)
+{
+if (artist != null)
+{
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+            <div>Фамилия: @artist.Surname</div>
+            <div>Имя: @artist.Name</div>
+            <div>Отчество: @artist.LastName</div>
+            <div>Email: @artist.Email</div>
+            <div>Концерт: @artist.Concert</div>
+            <div>Инструмент: @artist.Instrument</div>
+            <div>Дата рождения: @artist.DateOfBirth.ToShortDateString()</div>
+            <div><a href="/Filarmonia/Edit/@artist.Id">Редактировать</a></div>
+        </div>
+    }
+}

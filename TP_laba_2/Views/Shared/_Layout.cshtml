@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html>
+<html>
+<head
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div>
+        @RenderBody()
+    </div>
+
+    @RenderSection("Styles", required: false)   <!-- false обозначает, что не обязательно должен быть стиль -->
+</html>

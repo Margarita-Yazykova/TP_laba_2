@@ -1,0 +1,17 @@
+﻿@model TP_laba_2.Models.Filarmonia_Model
+
+<h2>Редактирование артиста</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.Id)
+
+    @Html.LabelForModel()
+    @Html.EditorForModel()
+
+    <br />
+    <input type="submit" value="Сохранить" />
+}
+
+<br />
+@Html.ActionLink("Назад к списку", "Index")
